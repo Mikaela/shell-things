@@ -251,10 +251,10 @@ if [ -f ~/.gnupg/sshcontrol ]; then
 	gpg-connect-agent updatestartuptty /bye > /dev/null 2>&1
 # otherwise use the normal ssh-agent
 else
-	if command -v xdg-user-dir > /dev/null 2>&1; then
+	if [ -d /run/user/$(id -u) ]; then
 		# if the output is going to /dev/null, it's non/existence doesn't matter
-		(ssh-agent -a $(xdg-user-dir RUNTIME)/sshagent > /dev/null 2>&1)
-		export SSH_AUTH_SOCK=$(xdg-user-dir RUNTIME)/sshagent
+		(ssh-agent -a /run/user/$(id -u)/sshagent > /dev/null 2>&1)
+		export SSH_AUTH_SOCK=/run/user/$(id -u)/sshagent
 	else
 		# if the output is going to /dev/null, it's non/existence doesn't matter
 		(ssh-agent -a /tmp/$USER.sshagent > /dev/null 2>&1)
