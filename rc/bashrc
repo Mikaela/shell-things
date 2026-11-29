@@ -538,13 +538,22 @@ alias cwho="who -H -w -u"
 #alias inxi-update="inxi -U"
 
 # FINEID to ssh-agent
+# Fujitsu mPollux DigiSignApplication
 if [ -f "/usr/lib64/libcryptoki.so" ]; then
 	alias fineid="ssh-add -s /usr/lib64/libcryptoki.so"
+# Atostek ID
 elif [ -f "/usr/lib64/Atostek-ID-PKCS11.so" ]; then
 	alias fineid="ssh-add -s /usr/lib64/Atostek-ID-PKCS11.so"
+# Debian OpenSC
+elif [ -f "/usr/lib/x86_64-linux-gnu/opensc-pkcs11.so" ]; then
+	alias fineid="ssh-add -s /usr/lib/x86_64-linux-gnu/opensc-pkcs11.so"
+# Fedora OpenSC
+elif [ -f "/usr/lib64/opensc-pkcs11.so" ]; then
+	alias fineid="ssh-add -s /usr/lib64/opensc-pkcs11.so"
 else
 	alias fineid="echo 'No FINEID library found'"
 fi
+
 # OS X
 # What is this?
 #alias osx-server-caching-interface="serveradmin settings caching:Interface ="
