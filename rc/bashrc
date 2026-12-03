@@ -1119,12 +1119,4 @@ if [ -f ~/.bash_custom ]; then
 	source ~/.bash_custom
 fi
 
-# Note if my xdg runtime dir setting is broken.
-if ! command -v xdg-user-dir > /dev/null 2>&1; then
-	echo "!!!"
-	echo "WARNING! xdg-user-dir not found."
-	echo "Install package xdg-user-dirs on Arch, Debian, Fedora."
-	echo "!!!"
-fi
-
 # vim: filetype=bash
