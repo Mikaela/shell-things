@@ -65,3 +65,11 @@ Host *
 	# Display key ascii art on connection. Makes noticing changed keys easier,
 	# although it's ambiguous and similar pattern may go past unnoticed.
 	VisualHostKey yes
+
+	# Enable additional key algorhitms
+	# TODO: Comment/remove these lines when it stabilizes from experimental
+	# ref: https://brnrd.eu/security/2026-08-13/ml-dsa44-ed25519-hybrid-in-openssh.html
+	HostKeyAlgorithms +ssh-mldsa44-ed25519
+	PubkeyAcceptedAlgorithms +ssh-mldsa44-ed25519-cert,ssh-mldsa44-ed25519
+	CASignatureAlgorithms +ssh-mldsa44-ed25519
+	HostbasedAcceptedAlgorithms +ssh-mldsa44-ed25519-cert,ssh-mldsa44-ed25519
