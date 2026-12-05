@@ -298,6 +298,10 @@ if [ "$(id -u)" == "0" ]; then
 	if [ ! -f /etc/ssh/ssh_host_mldsa44_ed25519_key ]; then
 		ssh-keygen -t mldsa44-ed25519 -N "" -f /etc/ssh/ssh_host_mldsa44_ed25519_key || :
 	fi
+	# If the file exits, SSHd can probably handle it.
+	if [ -f /etc/ssh/ssh_host_mldsa44_ed25519_key ]; then
+		cp etc/ssh/sshd_config.d/02-enable-mldsa44-ed25519.conf /etc/ssh/sshd_config.d/
+	fi
 
 	# Systemd configuration directories. SECURITY WARNINGS!
 	mkdir -vp /etc/systemd/{system,system-preset,user,network}/
