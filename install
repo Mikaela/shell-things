@@ -294,6 +294,11 @@ if [ "$(id -u)" == "0" ]; then
 	cp etc/ssh/sshd_config.d/{00-basic-security.conf,01-acceptenv.conf} /etc/ssh/sshd_config.d/
 	chmod -v a+r /etc/ssh/sshd_config.d/*.conf
 
+	# Generate PQ hostkey if not in place
+	if [ ! -f /etc/ssh/ssh_host_mldsa44_ed25519_key ]; then
+		ssh-keygen -t mldsa44-ed25519 -N "" -f /etc/ssh/ssh_host_mldsa44_ed25519_key || :
+	fi
+
 	# Systemd configuration directories. SECURITY WARNINGS!
 	mkdir -vp /etc/systemd/{system,system-preset,user,network}/
 	mkdir -vp /etc/systemd/system/{app.slice.d,basic.target.wants,service.d,socket.d,multi-user.target.wants,network-online.target.wants}/
