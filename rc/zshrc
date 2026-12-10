@@ -251,14 +251,20 @@ if [ -f ~/.gnupg/sshcontrol ]; then
 	gpg-connect-agent updatestartuptty /bye > /dev/null 2>&1
 # otherwise use the normal ssh-agent
 else
-	if [ -d /run/user/$(id -u) ]; then
-		# if the output is going to /dev/null, it's non/existence doesn't matter
-		(ssh-agent -a /run/user/$(id -u)/sshagent > /dev/null 2>&1)
-		export SSH_AUTH_SOCK=/run/user/$(id -u)/sshagent
+	if [ -f ~/.bitwarden-ssh-agent.sock ]; then
+		export SSH_AUTH_SOCK=$HOME/.bitwarden-ssh-agent.sock
+	elif [ -f ~/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock ]; then
+		export SSH_AUTH_SOCK=$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock
 	else
-		# if the output is going to /dev/null, it's non/existence doesn't matter
-		(ssh-agent -a /tmp/$USER.sshagent > /dev/null 2>&1)
-		export SSH_AUTH_SOCK=/tmp/$USER.sshagent
+		if [ -d /run/user/$(id -u) ]; then
+			# if the output is going to /dev/null, it's non/existence doesn't matter
+			(ssh-agent -a /run/user/$(id -u)/sshagent > /dev/null 2>&1)
+			export SSH_AUTH_SOCK=/run/user/$(id -u)/sshagent
+		else
+			# if the output is going to /dev/null, it's non/existence doesn't matter
+			(ssh-agent -a /tmp/$USER.sshagent > /dev/null 2>&1)
+			export SSH_AUTH_SOCK=/tmp/$USER.sshagent
+		fi
 	fi
 fi
 
