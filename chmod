@@ -29,7 +29,9 @@ chmod -v 700 $HOME/.ssh
 touch $HOME/.ssh/authorized_keys
 chmod -v 600 $HOME/.ssh/authorized_keys
 
-mkdir -p "$HOME/AppImages"
+mkdir -p "$HOME/AppImages/.stfolder"
+mkdir -p "$HOME/.var/app/it.mijorus.gearlever/.stfolder"
+touch "$HOME/AppImages/00.appimage"
 chmod a+rx "$HOME/AppImages/" "$HOME/AppImages/*.appimage"
 
 if [ -d "$HOME/.config/autostart-scripts" ]; then
