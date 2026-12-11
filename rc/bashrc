@@ -294,6 +294,8 @@ else
 		export SSH_AUTH_SOCK=$HOME/.bitwarden-ssh-agent.sock
 	elif [ -f ~/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock ]; then
 		export SSH_AUTH_SOCK=$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock
+	elif [ -f ~/snap/bitwarden/current/.bitwarden-ssh-agent.sock ]; then
+		export SSH_AUTH_SOCK=$HOME/snap/bitwarden/current/.bitwarden-ssh-agent.sock
 	else
 		if [ -d /run/user/$(id -u) ]; then
 			# if the output is going to /dev/null, it's non/existence doesn't matter
