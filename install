@@ -75,6 +75,9 @@ fi
 if [ -f $HOME/.config/conky/conky.conf ]; then
 	ln -nsfv /usr/share/applications/conky.desktop ~/.config/autostart/conky.desktop
 fi
+if [ -d $HOME/.var/app/it.mijorus.gearlever ]; then
+	ln -nsfv /var/lib/flatpak/exports/share/applications/it.mijorus.gearlever.desktop ~/.config/autostart/
+fi
 
 # Arch Wiki gaming for better positional audio?
 # although does this even apply to pipewire?
