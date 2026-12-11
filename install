@@ -683,6 +683,7 @@ else
 		ln -nsfv /var/lib/flatpak/exports/share/applications/im.kaidan.kaidan.desktop $DESKTOP/
 		ln -nsfv /var/lib/flatpak/exports/share/applications/org.kde.neochat.desktop $DESKTOP/
 		ln -nsfv /var/lib/flatpak/exports/share/applications/org.kde.tokodon.desktop $DESKTOP/
+		ln -nsfv /var/lib/flatpak/exports/share/applications/com.bitwarden.desktop.desktop $DESKTOP/
 		if [ -f "/usr/share/applications/info.mumble.Mumble.desktop" ]; then
 			ln -nsfv /usr/share/applications/info.mumble.Mumble.desktop $DESKTOP/
 		else
