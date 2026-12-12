@@ -786,6 +786,11 @@ if command -v rsgain > /dev/null 2>&1; then
 	alias rsgain-easy2=rsgain-easy-album2
 fi
 
+# Bitwarden CLI flatpak
+if command -v com.bitwarden.desktop > /dev/null 2>&1; then
+	alias bw="flatpak run --command=bw com.bitwarden.desktop"
+fi
+
 # Allow custom aliases to be put in .aliases or .bash_aliases .
 
 # .aliases
