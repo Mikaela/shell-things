@@ -570,8 +570,9 @@ else
 
 		if [ -d ~/.config/autostart ]; then
 			ln -nsfv ~/.config/autostart/*.desktop $DESKTOP/
-			# laziness
-			ln -nsfv ~/.config/autostart/*.desktop ~/.local/share/applications/
+			# laziness + not breaking GearLever (or AppImages in general?) by
+			# using cp instead of ln
+			cp -v ~/.config/autostart/*.desktop ~/.local/share/applications/
 		fi
 
 		# Ensure there is foot-server.socket before creating a shortcut for footclient
