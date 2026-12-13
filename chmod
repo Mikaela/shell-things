@@ -30,7 +30,7 @@ touch $HOME/.ssh/authorized_keys
 chmod -v 600 $HOME/.ssh/authorized_keys
 
 mkdir -p "$HOME/AppImages/.stfolder"
-ln -nsfv "$HOME/AppImages $HOME/Applications"
+ln -nsfv ~/AppImages ~/Applications
 mkdir -p "$HOME/.var/app/it.mijorus.gearlever/.stfolder"
 touch "$HOME/AppImages/00.appimage"
 chmod a+rx "$HOME/AppImages/" "$HOME/AppImages/*.appimage"
