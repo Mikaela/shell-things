@@ -48,6 +48,10 @@
 				],
 				"showBlockedCount": true
 			},
+			"hmhijdhfihchhhkcpgafonggdpmijmfj": {
+				"removePopupToggle": true,
+				"showIntroPage": false
+			},
 			"nngceckbapebfimnlniiiahkandclblb": {
 				"environment": {
 					"base": "https://vault.bitwarden.eu",
@@ -290,6 +294,13 @@
 			"installation_mode": "force_installed",
 			"override_update_url": true,
 			"toolbar_pin": "force_pinned",
+			"update_url": "https://clients2.google.com/service/update2/crx"
+		},
+		"hmhijdhfihchhhkcpgafonggdpmijmfj": {
+			"blocked_install_message": "Just The Links",
+			"installation_mode": "force_installed",
+			"override_update_url": true,
+			"toolbar_pin": "default_unpinned",
 			"update_url": "https://clients2.google.com/service/update2/crx"
 		},
 		"hojggiaghnldpcknpbciehjcaoafceil": {

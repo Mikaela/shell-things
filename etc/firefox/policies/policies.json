@@ -2,6 +2,10 @@
 	"policies": {
 		"3rdparty": {
 			"Extensions": {
+				"JustTheLinks@EFF": {
+					"removePopupToggle": true,
+					"showIntroPage": false
+				},
 				"jid1-MnnxcxisBPnSXQ@jetpack": {
 					"checkForDNTPolicy": true,
 					"disabledSites": [
@@ -314,6 +318,14 @@
 				"default_area": "menupanel",
 				"install_url": "https://addons.mozilla.org/firefox/downloads/latest/canvasblocker/latest.xpi",
 				"installation_mode": "allowed",
+				"private_browsing": true,
+				"restricted_domains": []
+			},
+			"JustTheLinks@EFF": {
+				"blocked_install_message": "Just The Links.",
+				"default_area": "menupanel",
+				"install_url": "https://addons.mozilla.org/firefox/downloads/latest/just-the-links/latest.xpi",
+				"installation_mode": "force_installed",
 				"private_browsing": true,
 				"restricted_domains": []
 			},
