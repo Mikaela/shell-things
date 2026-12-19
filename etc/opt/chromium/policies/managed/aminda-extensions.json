@@ -149,6 +149,13 @@
 			"toolbar_pin": "force_pinned",
 			"update_url": "https://clients2.google.com/service/update2/crx"
 		},
+		"bgnkhhnnamicmpeenaelnjfhikgbkllg": {
+			"blocked_install_message": "AdGuard",
+			"installation_mode": "normal_installed",
+			"override_update_url": true,
+			"toolbar_pin": "force_pinned",
+			"update_url": "https://clients2.google.com/service/update2/crx"
+		},
 		"bkdgflcldnnnapblkhphbgpggdiikppg": {
 			"blocked_install_message": "DuckDuckGo (Chrome Web Store)",
 			"installation_mode": "blocked",
@@ -186,7 +193,7 @@
 		},
 		"ddkjiahejlhfcafbddmgiahcphecmpfh": {
 			"blocked_install_message": "uBlock Origin Lite",
-			"installation_mode": "force_installed",
+			"installation_mode": "normal_installed",
 			"override_update_url": true,
 			"toolbar_pin": "force_pinned",
 			"update_url": "https://clients2.google.com/service/update2/crx"
@@ -347,6 +354,13 @@
 		},
 		"mafpmfcccpbjnhfhjnllmmalhifmlcie": {
 			"blocked_install_message": "Tor Snowflake",
+			"installation_mode": "normal_installed",
+			"override_update_url": true,
+			"toolbar_pin": "force_pinned",
+			"update_url": "https://clients2.google.com/service/update2/crx"
+		},
+		"mlomiejdfkolichcflejclcbmpeaniij": {
+			"blocked_install_message": "Ghostery",
 			"installation_mode": "normal_installed",
 			"override_update_url": true,
 			"toolbar_pin": "force_pinned",
