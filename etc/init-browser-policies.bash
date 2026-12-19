@@ -61,6 +61,7 @@ ln -nsfv /etc/firefox /etc/firefox-esr
 # Chromium
 mkdir -vp /etc/opt/chromium/policies/{managed,recommended}
 cp opt/chromium/policies/managed/aminda-{extensions,printing,pwa}.json /etc/opt/chromium/policies/managed/
+cp opt/chromium/policies/managed/doh-dns4eu.json /etc/opt/chromium/policies/managed/
 if [ -f /etc/opt/chromium/policies/recommended/duckduckgo-noai.json ]; then
 	cp opt/chromium/policies/recommended/duckduckgo-noai.json /etc/opt/chromium/policies/recommended/duckduckgo-noai.json
 fi
