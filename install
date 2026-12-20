@@ -573,6 +573,8 @@ else
 			# laziness + not breaking GearLever (or AppImages in general?) by
 			# using cp instead of ln
 			cp -v ~/.config/autostart/*.desktop ~/.local/share/applications/
+			# lazy workarounds of broken behaviour
+			rm -f ~/.config/autostart/org.kde.kclock.desktop
 		fi
 
 		# Ensure there is foot-server.socket before creating a shortcut for footclient
