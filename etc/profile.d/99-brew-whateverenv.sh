@@ -7,6 +7,8 @@ if [ "$(id -u)" != "0" ]; then
 	# updating the others, consider the traditional resolv.conf chattr +i
 	# approach.
 
+	PATH=$PATH:$HOME/AppImages
+
 	# https://github.com/go-nv/goenv
 	if [ -f /home/linuxbrew/.linuxbrew/opt/goenv/bin/goenv ]; then
 		eval "$(/home/linuxbrew/.linuxbrew/opt/goenv/bin/goenv init -)" > /dev/null 2>&1
