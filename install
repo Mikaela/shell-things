@@ -248,6 +248,10 @@ if [ "$(id -u)" == "0" ]; then
 	# SECURITY WARNING! Attempt at automatic symlinking and weird kernel configuration etc.
 	mkdir -vp /etc/tmpfiles.d/
 	cp -v etc/tmpfiles.d/{snapd-classic,networking-security-privacy}.conf /etc/tmpfiles.d/
+	# Deprecated Fedora compatibility, that some apps apparently still need...
+	if [[ -f /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem && ! -f /etc/pki/tls/cert.pem ]]; then
+		cp -v etc/tmpfiles.d/fedora-classic-cert-pem.conf /etc/tmpfiles.d/
+	fi
 
 	# Additional configuration for sudo SECURITY WARNING DANGER ALARM BELLS!
 	if [ -d /etc/sudoers.d ]; then
